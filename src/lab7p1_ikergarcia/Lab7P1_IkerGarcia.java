@@ -20,21 +20,11 @@ static Random r = new Random();
         int op= menu();
         while(op!=0){
             switch(op){
-                case 1:{System.out.println("ingrese size");
-                int size = leer.nextInt(); 
-                int [][] matrix = new int [size][size];
-                    System.out.println("ingrese el valor minimo del random");
-                    int vm = leer.nextInt();
-                    System.out.println("ingrese el valor maximo del random");
-                    int vmx = leer.nextInt();
-                    matrix=genMatriz(size,size,vm,vmx);
-                    imprimir(matrix);
+                case 1:{ejercicio1();
                     
-                    int z = sumaZ(matrix);
-                    System.out.println("la suma en z" + z);
                 }
                     break;
-                case 2: 
+                case 2: ejercicio2();
                     break;
                 case 3:
                     break;
@@ -57,10 +47,29 @@ static Random r = new Random();
         int op=leer.nextInt();
         return op;
     }
-    public static int [][]  genMatriz (int fila, int columna , int l1, int l2){
-        int [][]temporal=new int [fila][columna];
+    public static void ejercicio1(){
+        System.out.println("ingrese size");
+                int size = leer.nextInt(); 
+                int [][] matrix = new int [size][size];
+                    System.out.println("ingrese el valor minimo del random");
+                    int vm = leer.nextInt();
+                    System.out.println("ingrese el valor maximo del random");
+                    int vmx = leer.nextInt();
+                   int fin = OperacionZ(size, vm, vmx);
+                   System.out.println("resultado: "+ fin );
+                   while(size<=4||size>=9|| vm<0 || vmx<0|| vmx<vm){
+                       System.out.println("ingrese los datos validos size(4-9),min r (o<r), max r (max>min)");
+                       size=leer.nextInt();
+                       vm=leer.nextInt();
+                       vmx=leer.nextInt();
+                       
+                       
+                   }
+    }
+    public static int [][]  genMatriz (int fila,  int l1, int l2){
+        int [][]temporal=new int [fila][fila];
         for (int i = 0; i < fila; i++) {
-            for (int j = 0; j < columna; j++) {
+            for (int j = 0; j < fila; j++) {
                 temporal[i][j]=1+r.nextInt(l1,l2);
             }
             
@@ -80,7 +89,7 @@ static Random r = new Random();
         }
         return acum;
     }
-    public static void imprimir(int [][] m){
+    public static void PrintMatriz(int [][] m){
         for (int i = 0; i < m.length; i++) {
             for (int j = 0; j < m[i].length; j++) {
                 System.out.printf(" [%2d]",m[i][j]);
@@ -88,6 +97,32 @@ static Random r = new Random();
             System.out.println();
             
         }
+        
+    }
+    public static int sumaDiag(int [][] m){
+        int acum= 0;
+        for (int i = 0; i < m.length; i++) {
+            for (int j = 0; j< m[i].length; j++) {
+                if(i==j){
+                         acum+=m[i][j];
+                     }
+            }
+            
+        }
+        return acum;
+    }
+    public static int OperacionZ(int tam , int min , int max){
+        int  [][]       matrix=genMatriz(tam,min,max);
+                    PrintMatriz(matrix);
+                    
+                    int z = sumaZ(matrix);
+                    System.out.println("la suma en z " + z);
+                    int d= sumaDiag(matrix);
+                    System.out.println("la suma diagonal es "+d);
+                    int f = z*d;
+                    return f;
+    }
+    public static void ejercicio3(){
         
     }
 }
