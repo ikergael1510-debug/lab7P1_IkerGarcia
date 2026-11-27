@@ -24,16 +24,16 @@ static Random r = new Random();
                     
                 }
                     break;
-                case 2: //ejercicio2();
+                case 2: ejercicio2();
                     break;
                 case 3:ejercicio3();
                     break;
                 default:{
                     
                 }
-                op= menu();
+                
     }
-        
+        op= menu();
     
 }//
         
@@ -93,8 +93,10 @@ static Random r = new Random();
         
     }
     public static void imprimirArry(int [] n1){
-        for (int i = 0; i < n1.length; i++)
+        for (int i = 0; i < n1.length; i++){
             System.out.print("["+n1[i]+"]");
+        }
+        System.out.println("");
     }
     public static int sumaDiag(int [][] m){
         int acum= 0;
@@ -118,6 +120,17 @@ static Random r = new Random();
                     System.out.println("la suma diagonal es "+d);
                     int f = z*d;
                     return f;
+    }
+    public static void ejercicio2(){
+        System.out.println("ingrese size de 4-9 : ");
+        int size = leer.nextInt();
+        System.out.println("ingrese el numero minimo del random 1-x : ");
+        int min=leer.nextInt();
+        System.out.println("ingrese el size maximo del random: ");
+        int max = leer.nextInt();
+        int [][] matrix = new int [size][size];
+        matrix=genMatriz(size,min,max);
+        PrintMatriz(matrix);
     }
     public static void ejercicio3(){
         System.out.println("ingrese size de 4-9 : ");
