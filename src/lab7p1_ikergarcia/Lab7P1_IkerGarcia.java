@@ -24,9 +24,9 @@ static Random r = new Random();
                     
                 }
                     break;
-                case 2: ejercicio2();
+                case 2: //ejercicio2();
                     break;
-                case 3:
+                case 3:ejercicio3();
                     break;
                 default:{
                     
@@ -57,14 +57,7 @@ static Random r = new Random();
                     int vmx = leer.nextInt();
                    int fin = OperacionZ(size, vm, vmx);
                    System.out.println("resultado: "+ fin );
-                   while(size<=4||size>=9|| vm<0 || vmx<0|| vmx<vm){
-                       System.out.println("ingrese los datos validos size(4-9),min r (o<r), max r (max>min)");
-                       size=leer.nextInt();
-                       vm=leer.nextInt();
-                       vmx=leer.nextInt();
-                       
-                       
-                   }
+                   
     }
     public static int [][]  genMatriz (int fila,  int l1, int l2){
         int [][]temporal=new int [fila][fila];
@@ -99,6 +92,10 @@ static Random r = new Random();
         }
         
     }
+    public static void imprimirArry(int [] n1){
+        for (int i = 0; i < n1.length; i++)
+            System.out.println((i+1) + "="+ n1[i]);
+    }
     public static int sumaDiag(int [][] m){
         int acum= 0;
         for (int i = 0; i < m.length; i++) {
@@ -123,6 +120,44 @@ static Random r = new Random();
                     return f;
     }
     public static void ejercicio3(){
-        
+        System.out.println("ingrese size de 4-9 : ");
+        int size = leer.nextInt();
+        System.out.println("ingrese el numero minimo del random 1-x : ");
+        int min=leer.nextInt();
+        System.out.println("ingrese el size maximo del random: ");
+        int max = leer.nextInt();
+        int [][] matrix = new int [size][size];
+        matrix=genMatriz(size,min,max);
+        PrintMatriz(matrix);
+        int contp=contarPares(matrix);
+        System.out.println("los numeros pares encontrados :("+contp+")" );
+        imprimirArrys
+                
+    }
+    public static int contarPares(int[][] m){
+      int contpares=0;
+      for (int i = 0; i < m.length; i++) {
+            for (int j = 0; j< m[i].length; j++) {
+                if(m[i][j]%2==0){
+                         contpares++;
+                     }
+            }
+            
+        }
+      return contpares;
+    }
+    public static int[]extraerPares(int [][] m, int s){
+       int cont = 0;
+        int temp [] = new int[s];
+        for (int i = 0; i < m.length; i++) {
+            for (int j = 0; j< m[i].length; j++) {
+                if(m[i][j]%2==0){
+                         temp[cont]+=m[i][j];
+                                       cont++;       }
+                            }
+                   }
+        return temp;
     }
 }
+
+
