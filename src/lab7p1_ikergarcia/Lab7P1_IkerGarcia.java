@@ -94,7 +94,7 @@ static Random r = new Random();
     }
     public static void imprimirArry(int [] n1){
         for (int i = 0; i < n1.length; i++)
-            System.out.println((i+1) + "="+ n1[i]);
+            System.out.print("["+n1[i]+"]");
     }
     public static int sumaDiag(int [][] m){
         int acum= 0;
@@ -131,7 +131,8 @@ static Random r = new Random();
         PrintMatriz(matrix);
         int contp=contarPares(matrix);
         System.out.println("los numeros pares encontrados :("+contp+")" );
-        imprimirArrys
+        int [] arrey = extraerPares(matrix,contp);
+        imprimirArry(arrey);
                 
     }
     public static int contarPares(int[][] m){
